@@ -186,7 +186,7 @@ export function Subscribe({
         <div
           style={{
             position: "relative",
-            marginTop: "100px",
+            marginTop: "50px",
             zIndex: 3,
             width: "100%",
           }}

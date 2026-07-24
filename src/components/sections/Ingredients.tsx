@@ -44,8 +44,7 @@ const dishes: Dish[] = [
 
 const STAGE_H = 740;
 
-// ─── Pure Math Arc Position Generator ──────────────────────────────────────────
-// Desktop: UNCHANGED
+// ─── Pure Math Arc Position Generator (Desktop) ─────────────────────────────
 function getDesktopArcPoint(
   index: number,
   total: number,
@@ -65,29 +64,145 @@ function getDesktopArcPoint(
   return { x, y };
 }
 
-// Mobile: Smooth parabolic arc curve math wrapping top & bottom of bowl
-function getMobileArcPoint(
-  index: number,
-  total: number,
-  position: "top" | "bottom",
-) {
-  const spreadX = 100; // Spacing between chips on mobile
-  const x = (index - (total - 1) / 2) * spreadX;
+// ─── Mobile Chips Component (Unified & Fixed) ──────────────────────────────
+function MobileChips({
+  chips,
+  position,
+  animKey,
+}: {
+  chips: Ingredient[];
+  position: "top" | "bottom";
+  animKey: number;
+}) {
+  const pathRef = useRef<SVGPathElement>(null);
+  const [points, setPoints] = useState<{ x: number; y: number }[]>([]);
 
-  // Parabolic arch: curves downward on top, upward on bottom
-  const arcHeight = 14;
-  const normalizedX = index - (total - 1) / 2;
-  const y =
-    normalizedX * normalizedX * (position === "top" ? arcHeight : -arcHeight);
+  const arcD =
+    position === "top"
+      ? "M 60 50 Q 180 -34 300 52" // dome bowing up above the bowl
+      : "M 60 10 Q 180 94 300 14"; // dome bowing down below the bowl
 
-  return { x, y };
+  useLayoutEffect(() => {
+    const path = pathRef.current;
+    if (!path) return;
+    const totalLength = path.getTotalLength();
+    const n = chips.length;
+    const pts = Array.from({ length: n }, (_, i) => {
+      const t = n <= 1 ? 0.5 : i / (n - 1);
+      const p = path.getPointAtLength(t * totalLength);
+      return { x: p.x, y: p.y };
+    });
+    setPoints(pts);
+  }, [chips.length, arcD]);
+
+  const enterY = position === "top" ? -10 : 10;
+
+  return (
+    <div style={{ position: "relative", width: "100%", height: "100px" }}>
+      <svg
+        viewBox="0 0 360 80"
+        preserveAspectRatio="none"
+        style={{
+          position: "absolute",
+          inset: 0,
+          width: "100%",
+          height: "100%",
+          pointerEvents: "none",
+          zIndex: 1,
+          overflow: "visible",
+        }}
+      >
+        <path
+          ref={pathRef}
+          d={arcD}
+          fill="none"
+          stroke="rgba(255,255,255,0.22)"
+          strokeWidth="1.5"
+        />
+      </svg>
+
+      <AnimatePresence mode="sync">
+        {chips.map((ing, i) => {
+          const pt = points[i];
+          if (!pt) return null;
+          return (
+            <motion.div
+              key={`mob-${position}-${i}-${animKey}`}
+              initial={{ opacity: 0, y: enterY }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -enterY }}
+              transition={{
+                duration: 0.38,
+                delay: i * 0.06,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+              style={{
+                position: "absolute",
+                left: `${(pt.x / 360) * 100}%`,
+                top: `${(pt.y / 60) * 100}%`,
+                marginLeft: "-52px",
+                marginTop: "-18px",
+                display: "flex",
+                alignItems: "center",
+                gap: "0.4rem",
+                background: "rgba(18,18,18,0.95)",
+                backdropFilter: "blur(16px)",
+                WebkitBackdropFilter: "blur(16px)",
+                border: "1px solid rgba(255,255,255,0.12)",
+                borderRadius: "12px",
+                padding: "0.65rem 1.05rem 0.65rem 0.65rem",
+                boxShadow: "0 4px 16px rgba(0,0,0,0.5)",
+                userSelect: "none",
+                zIndex: 4,
+                whiteSpace: "nowrap",
+              }}
+            >
+              <span
+                style={{
+                  width: 35,
+                  height: 35,
+                  borderRadius: "8px",
+                  background: "rgba(255,255,255,0.22)",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  flexShrink: 0,
+                  overflow: "hidden",
+                }}
+              >
+                <img
+                  src={ing.imgSrc}
+                  alt={ing.item}
+                  style={{ width: 25, height: 25, objectFit: "contain" }}
+                  onError={(e) =>
+                    ((e.target as HTMLImageElement).style.display = "none")
+                  }
+                />
+              </span>
+              <span
+                style={{
+                  color: "#fff",
+                  fontSize: "1rem",
+                  fontFamily: "var(--font-display)",
+                  fontWeight: 500,
+                  whiteSpace: "nowrap",
+                }}
+              >
+                {ing.item}
+              </span>
+            </motion.div>
+          );
+        })}
+      </AnimatePresence>
+    </div>
+  );
 }
 
-// ─── SVG Arc Path Strings ──────────────────────────────────────────────────────
+// ─── SVG Arc Path Strings (Desktop) ──────────────────────────────────────────
 const DESKTOP_ARC_D =
   "M 94 1029 C -3.525 817.719 -8.8364 699.077 13.9761 584.25 C 36.7887 469.424 87.0478 361.822 160.463 270.631 C 233.878 179.44 328.27 107.368 435.579 60.5671 C 542.888 13.7663 659.929 -6.3733 776.709 1.8675 C 893.49 10.1084 1006.54 46.4849 1106.22 107.892 C 1205.89 169.299 1289.22 253.912 1349.1 354.51 C 1408.99 455.107 1443.64 568.7 1450.1 685.593 C 1456.56 802.485 1400 950 1358 1029";
 
-// Desktop Chip Component (UNCHANGED)
+// Desktop Chip Component
 function Chip({
   item,
   imgSrc,
@@ -133,10 +248,10 @@ function Chip({
           background: "rgba(18,18,18,0.78)",
           backdropFilter: "blur(16px)",
           WebkitBackdropFilter: "blur(16px)",
-          border: "1px solid rgba(255,255,255,0.09)",
+          border: "1px solid rgba(255,255,255,0.29)",
           borderRadius: "14px",
           padding: "0.5rem 1rem 0.5rem 0.5rem",
-          minWidth: "150px",
+          minWidth: "180px",
           boxShadow: "0 8px 32px rgba(0,0,0,0.5)",
           userSelect: "none",
           zIndex: 4,
@@ -178,121 +293,6 @@ function Chip({
         {item}
       </span>
     </motion.div>
-  );
-}
-
-// Mobile Chips Component with clean dashed arc line
-function MobileChips({
-  chips,
-  position,
-  animKey,
-}: {
-  chips: Ingredient[];
-  position: "top" | "bottom";
-  animKey: number;
-}) {
-  const enterY = position === "top" ? -20 : 20;
-
-  return (
-    <div style={{ position: "relative", width: "100%", height: "100px" }}>
-      {/* Dashed Arc line matching Image 1 */}
-      <svg
-        viewBox="0 0 360 60"
-        preserveAspectRatio="none"
-        style={{
-          position: "absolute",
-          inset: 0,
-          width: "100%",
-          height: "100%",
-          pointerEvents: "none",
-          zIndex: 1,
-        }}
-      >
-        <path
-          d={
-            position === "top"
-              ? "M 90 45 Q 180 5 330 45" // Curve bowing up under bowl
-              : "M 90 45 Q 140 55 330 15" // Curve bowing down over bowl
-          }
-          fill="none"
-          stroke="rgba(255,255,255,0.22)"
-          strokeWidth="1.5"
-        />
-      </svg>
-
-      <AnimatePresence mode="sync">
-        {chips.map((ing, i) => {
-          const pt = getMobileArcPoint(i, chips.length, position);
-          return (
-            <motion.div
-              key={`mob-${position}-${i}-${animKey}`}
-              initial={{ opacity: 0, y: enterY }}
-              animate={{ opacity: 1, y: pt.y }}
-              exit={{ opacity: 0, y: -enterY }}
-              transition={{
-                duration: 0.38,
-                delay: i * 0.06,
-                ease: [0.16, 1, 0.3, 1],
-              }}
-              style={{
-                position: "absolute",
-                top: position === "top" ? "12%" : "25%",
-                left: "50%",
-                transform: `translateX(${pt.x}px)`,
-                marginLeft: "-52px",
-                marginTop: "-18px",
-                display: "flex",
-                alignItems: "center",
-                gap: "0.4rem",
-                background: "rgba(18,18,18,0.85)",
-                backdropFilter: "blur(16px)",
-                WebkitBackdropFilter: "blur(16px)",
-                border: "1px solid rgba(255,255,255,0.12)",
-                borderRadius: "12px",
-                padding: "0.35rem 0.75rem 0.35rem 0.35rem",
-                boxShadow: "0 4px 16px rgba(0,0,0,0.5)",
-                userSelect: "none",
-                zIndex: 4,
-              }}
-            >
-              <span
-                style={{
-                  width: 28,
-                  height: 28,
-                  borderRadius: "8px",
-                  background: "rgba(255,255,255,0.12)",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  flexShrink: 0,
-                  overflow: "hidden",
-                }}
-              >
-                <img
-                  src={ing.imgSrc}
-                  alt={ing.item}
-                  style={{ width: 18, height: 18, objectFit: "contain" }}
-                  onError={(e) =>
-                    ((e.target as HTMLImageElement).style.display = "none")
-                  }
-                />
-              </span>
-              <span
-                style={{
-                  color: "#fff",
-                  fontSize: "0.8rem",
-                  fontFamily: "var(--font-display)",
-                  fontWeight: 500,
-                  whiteSpace: "nowrap",
-                }}
-              >
-                {ing.item}
-              </span>
-            </motion.div>
-          );
-        })}
-      </AnimatePresence>
-    </div>
   );
 }
 
@@ -401,8 +401,8 @@ export function Ingredients() {
       id="dish-showcase"
       style={{
         position: "relative",
-        padding: isMobile ? "var(--space-4) 0.5rem" : "var(--space-16)",
-        height: isMobile ? "100vh" : "180vh",
+        // padding: isMobile ? "var(--space-4) 0.5rem" : "var(--space-16)",
+        height: isMobile ? "120vh" : "180vh",
         maxHeight: isMobile ? "none" : "1100px",
         marginBottom: "20px",
         overflow: "hidden",
@@ -436,7 +436,7 @@ export function Ingredients() {
         </Text>
       </div>
 
-      {/* Desktop Background Arc SVG (UNCHANGED) */}
+      {/* Desktop Background Arc SVG */}
       {!isMobile && (
         <svg
           viewBox="2.76826 0.0675468 1448 1029"
@@ -483,7 +483,7 @@ export function Ingredients() {
           textAlign: "center",
           marginBottom: 0,
           minHeight: "auto",
-          height: isMobile ? "100px" : "200px",
+          height: isMobile ? "150px" : "200px",
           padding: isMobile ? "0.75rem 1rem" : 0,
           display: "flex",
           alignItems: "center",
@@ -505,7 +505,7 @@ export function Ingredients() {
               fontWeight: 300,
               color: "#ffffff",
               lineHeight: 1.15,
-              maxWidth: isMobile ? "400px" : "600px",
+              maxWidth: isMobile ? "500px" : "600px",
             }}
           >
             {dish.heroText}
@@ -529,18 +529,15 @@ export function Ingredients() {
           {/* Top Ingredients Arc */}
           <MobileChips chips={leftIngs} position="top" animKey={animKey} />
 
-          {/* Center Image Bowl - Unclipped Circle */}
+          {/* Center Image Bowl */}
           <div
             style={{
               position: "relative",
-              width: "260px",
-              height: "260px",
-              margin: "0.5rem auto",
+              width: "100%",
+              height: "100%",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              borderRadius: "50%",
-              overflow: "hidden",
             }}
           >
             <AnimatePresence mode="wait">
@@ -554,8 +551,8 @@ export function Ingredients() {
                 transition={{ duration: 0.52, ease: [0.16, 1, 0.3, 1] }}
                 style={{
                   width: "100%",
-                  height: "100%",
-                  objectFit: "cover",
+                  height: "90%",
+                  objectFit: "contain",
                   filter: "drop-shadow(0 16px 32px rgba(0,0,0,0.65))",
                 }}
                 onError={(e) => {
@@ -569,7 +566,7 @@ export function Ingredients() {
           <MobileChips chips={rightIngs} position="bottom" animKey={animKey} />
         </div>
       ) : (
-        /* DESKTOP VIEW (UNCHANGED) */
+        /* DESKTOP VIEW */
         <div
           style={{
             position: "relative",

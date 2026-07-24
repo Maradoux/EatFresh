@@ -107,7 +107,7 @@ function ReviewCard({ item }: { item: Review }) {
         style={{
           background: "black",
           padding: "1.5rem",
-          height: "230px",
+          height: "270px",
           borderRadius: "24px",
           display: "flex",
           alignItems: "start",

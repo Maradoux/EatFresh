@@ -37,8 +37,8 @@ function App() {
       {/* <Goal/> */}
       <About/>
       <LifeStyle/>
-      <Farm/>
       <Ingredients/>
+      <Farm/>
       <Subscribe/>
       <Footer/>
     </div>

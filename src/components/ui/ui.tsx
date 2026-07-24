@@ -1,25 +1,5 @@
 "use client";
 
-/**
- * ============================================================
- *  EATFRESH DESIGN SYSTEM — ui.tsx
- *  Dark Luxury Food Delivery Platform
- *
- *  Complete Source of Truth for:
- *  - CSS Design Tokens (Dark Luxury Theme)
- *  - Typography System  (Fredoka + Alegreya Sans)
- *  - Color Palette      (#a62d0e · #f6caa6 · #fbb03b · #8c0902)
- *  - Interactive Elements (Buttons, Inputs, Sliders)
- *  - Card Components    (Menu, Feature, Testimonial, Stat)
- *  - Navigation         (Navbar)
- *  - Section Scaffolding (Hero, Stats Bar, Goal Planner)
- *  - Loading States     (Skeletons, Spinner)
- *  - Feedback           (Toast, Alert)
- *  - Utility            (Container, Section, Divider, Tag, Badge)
- *  - Motion             (GSAP-ready, framer-motion variants)
- *  - 3D Placeholders    (Canvas slots for Three.js / R3F)
- */
-
 import {
   useState,
   useEffect,
@@ -76,7 +56,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 const DARK_VARS = `
   :root {
     /* ── Brand ─────────────────────────────── */
-    --color-primary:        #a62d0e;   /* Burnt orange — fire, warmth, appetite */
+    --color-primary:        #e0672c;   /* Burnt orange — fire, warmth, appetite */
     --color-primary-hover:  #8c0902;   /* Deep crimson — depth on hover */
     --color-primary-soft:   #1f0a04;   /* Dark tint for soft backgrounds */
 
@@ -137,7 +117,7 @@ const DARK_VARS = `
  */
 const LIGHT_VARS = `
   :root {
-    --color-primary:        #a62d0e;
+    --color-primary:        #e0672c;
     --color-primary-hover:  #8c0902;
     --color-primary-soft:   #fdebd4;
 

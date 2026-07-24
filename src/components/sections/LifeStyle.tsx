@@ -110,11 +110,11 @@ export function LifeStyle() {
           style={{
             margin: 0,
             fontFamily: "var(--font-display)",
-            fontSize: "clamp(2.5rem, 4vw, 3.8rem)",
+            fontSize: "clamp(2.2rem, 4vw, 3.8rem)",
             fontWeight: 300,
             color: "#ffffff",
             lineHeight: 1.1,
-            maxWidth: "680px",
+            maxWidth: isSm ? "500px" : "680px",
           }}
         >
           Designed for Your Taste, Built for Your Day.
@@ -155,9 +155,7 @@ export function LifeStyle() {
                   {
                     position: "absolute",
                     width: cardWidth,
-                    height: "320px",
-                    paddingLeft: "6px",
-                    paddingRight: "6px",
+                    height: "350px",
                     zIndex: isCenter ? 20 : 10 - Math.abs(offset),
                     cursor: "grab",
                   } as CSSProperties
@@ -222,7 +220,7 @@ export function LifeStyle() {
                   >
                     <h2
                       style={{
-                        fontSize: "2rem",
+                        fontSize: "1.7rem",
                         color: "#fff",
                         marginBottom: "2px",
                       }}
@@ -317,7 +315,7 @@ export function LifeStyle() {
                     padding: 0,
                     transition: "all 0.3s ease-in-out",
                     backgroundColor: isActive
-                      ? "#DAB971"
+                      ? "var(--color-primary)"
                       : isDotHovered
                         ? "rgba(255, 255, 255, 0.6)"
                         : "rgba(255, 255, 255, 0.2)",

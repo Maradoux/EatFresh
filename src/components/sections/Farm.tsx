@@ -1,49 +1,149 @@
+import { useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { Text } from "../ui/ui";
 
-interface Dot {
-  top: string; // e.g. "34%"
-  left: string; // e.g. "29%"
+// ─── Rings Background ──────────────────────────────────────────────────────
+interface RingSpec {
+  radius: number; // % of stage size
+  opacity: number;
+  dashed: boolean;
 }
 
-interface GlowLine {
-  top: string;
-  left: string;
-  width: string; // length of the line
-  angle: string; // rotation in deg, e.g. "12deg"
+interface GlowDot {
+  angleDeg: number; // position around the ring, 0 = right, 90 = bottom
+  ringRadius: number; // which ring (% of stage) it sits on
 }
 
-// Fixed dot positions — tweak these percentages to match your reference design
-const dots: Dot[] = [
-  { top: "18%", left: "29%" },
-  { top: "39%", left: "72%" },
-  { top: "84%", left: "32%" },
+const rings: RingSpec[] = [
+  { radius: 100, opacity: 0.45, dashed: true },
+  { radius: 88, opacity: 0.28, dashed: true },
+  { radius: 50, opacity: 0.35, dashed: true },
 ];
 
-// Straight glow lines: each fades from a bright white point out to transparent,
-// simulating light "reaching toward" another line/point
-const glowLines: GlowLine[] = [
-  { top: "18%", left: "29%", width: "260px", angle: "18deg" },
-  { top: "39%", left: "72%", width: "220px", angle: "-35deg" },
-  { top: "84%", left: "32%", width: "300px", angle: "8deg" },
+// Angles derived from your Figma dots (roughly top-left, right-mid, bottom-left)
+const glowDots: GlowDot[] = [
+  { angleDeg: 200, ringRadius: 88 },
+  { angleDeg: -20, ringRadius: 88 },
+  { angleDeg: 160, ringRadius: 100 },
 ];
+
+function polar(angleDeg: number, radiusPct: number) {
+  const rad = (angleDeg * Math.PI) / 180;
+  return {
+    left: `${50 + Math.cos(rad) * radiusPct * 0.5}%`,
+    top: `${50 + Math.sin(rad) * radiusPct * 0.5}%`,
+  };
+}
+
+function RingsBackground() {
+  return (
+    <div
+      style={{
+        position: "absolute",
+        inset: 0,
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        pointerEvents: "none",
+        zIndex: 0,
+      }}
+    >
+      <div
+        style={{
+          position: "relative",
+          width: "min(90vw, 1100px)",
+          aspectRatio: "1 / 1",
+        }}
+      >
+        {rings.map((ring, i) => (
+          <div
+            key={i}
+            style={{
+              position: "absolute",
+              top: `${(100 - ring.radius) / 2}%`,
+              left: `${(100 - ring.radius) / 2}%`,
+              width: `${ring.radius}%`,
+              height: `${ring.radius}%`,
+              borderRadius: "50%",
+              border: `2px ${ring.dashed ? "dashed" : "solid"} #3A3A3A`,
+              opacity: ring.opacity,
+            }}
+          />
+        ))}
+
+        {glowDots.map((dot, i) => {
+          const pos = polar(dot.angleDeg, dot.ringRadius);
+          return (
+            <div
+              key={i}
+              style={{
+                position: "absolute",
+                top: pos.top,
+                left: pos.left,
+                width: 14,
+                height: 14,
+                borderRadius: "50%",
+                background: "#e0672c",
+                boxShadow:
+                  "0 0 0 6px rgba(224,103,44,0.15), 0 0 24px 6px rgba(224,103,44,0.35)",
+                transform: "translate(-50%, -50%)",
+              }}
+            />
+          );
+        })}
+      </div>
+    </div>
+  );
+}
 
 export function Farm() {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+
+  // Video grows from its inline size to fill the viewport via scale (no reflow).
+  // Tune the target scale to (viewport width / video's natural px width).
+  const videoScale = useTransform(scrollYProgress, [0.15, 0.65], [1, 7]);
+  const textOpacity = useTransform(scrollYProgress, [0.15, 0.4], [1, 0]);
+  const overlayOpacity = useTransform(scrollYProgress, [0.55, 0.75], [0, 1]);
+
   return (
-    <section className="action">
-      {/* Concentric dashed rings */}
-      <div className="action-container">
-        <div className="action-content">
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "center",
-              paddingTop: "var(--space-8)",
-              zIndex: 5,
-              position: "relative",
-            }}
-          >
+    <section
+      ref={sectionRef}
+      className="action"
+      style={{
+        position: "relative",
+        height: "250vh", // scroll runway for the zoom
+      }}
+    >
+      <div
+        style={{
+          position: "sticky",
+          top: 0,
+          height: "100vh",
+          overflow: "hidden",
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+      >
+        <RingsBackground />
+
+        <motion.div
+          style={{
+            position: "relative",
+            zIndex: 2,
+            textAlign: "center",
+            opacity: textOpacity,
+          }}
+        >
+          <div style={{ display: "flex", justifyContent: "center", marginBottom: "1.5rem" }}>
             <Text
-              variant="bodySm"
+              variant="bodySm"  
               style={{
                 color: "#f0e0d0",
                 border: "1px solid rgba(255,255,255,0.22)",
@@ -53,64 +153,87 @@ export function Farm() {
                 fontWeight: 500,
               }}
             >
-              Where The Process Begins
+              Where The Magic Begins
             </Text>
           </div>
 
-          <div
-            className="action-header"
+          <h2
             style={{
-              translate: "none",
-              rotate: "none",
-              scale: "none",
-              transform: "translate(0px, 0px)",
-              opacity: 1,
-              visibility: "inherit",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              flexWrap: "wrap",
+              gap: "0 0.6rem",
+              margin: "auto",
+              fontFamily: "var(--font-display)",
+              fontWeight: 300,
+              maxWidth: "500px",
+              fontSize: "clamp(2.5rem, 6vw, 5rem)",
+              color: "#ffffff",
+              lineHeight: 1.05,
             }}
-          ></div>
-        </div>
+          >
+            <span>Our Kitchen</span> <br></br>
+            <span style={{ display: "flex", alignItems: "center", gap: "0.6rem" }}>
+              In
+              <motion.div
+                style={{
+                  width: 200,
+                  height: 120,
+                  overflow: "hidden",
+                  borderRadius: "10px",
+                  scale: videoScale,
+                  transformOrigin: "center center",
+                  flexShrink: 0,
+                  zIndex: 3,
+                  position: "relative",
+                }}
+              >
+                <video
+                  src="src/assets/videos/Farm Video.mp4"
+                  muted
+                  loop
+                  playsInline
+                  style={{
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "cover",
+                  }}
+                />
+              </motion.div>
+              <span style={{ color: "#e0672c" }}>Action</span>
+            </span>
+          </h2>
+
+          <p
+            style={{
+              maxWidth: "640px",
+              margin: "1.5rem auto 0",
+              color: "rgba(255,255,255,0.65)",
+              fontFamily: "var(--font-body)",
+              lineHeight: 1.6,
+            }}
+          >
+            Passionate culinary chefs and skilled dietitians—blending expertise
+            with heart. We bring together decades of experience, a shared love
+            for nourishing others, and a deep commitment to our community.
+          </p>
+        </motion.div>
+
+        {/* Dark overlay so the fullscreen video reads cleanly once it's covering the section */}
+        <motion.div
+          style={{
+            position: "absolute",
+            inset: 0,
+            background: "rgba(0,0,0,0.35)",
+            opacity: overlayOpacity,
+            zIndex: 2,
+            pointerEvents: "none",
+          }}
+        />
       </div>
-
-      {/* Glowing straight lines (rendered first, sit behind dots) */}
-      {glowLines.map((line, i) => (
-        <div
-          key={`glow-${i}`}
-          style={{
-            position: "absolute",
-            height: "1px",
-            transformOrigin: "left center",
-            background: `linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0.55) 0%,
-    rgba(255, 255, 255, 0.15) 40%,
-    rgba(255, 255, 255, 0) 100%
-  )`,
-            filter: "drop-shadow(0 0 4px rgba(255, 255, 255, 0.25)",
-            top: line.top,
-            left: line.left,
-            width: line.width,
-            transform: `rotate(${line.angle})`,
-          }}
-        />
-      ))}
-
-      {/* Fixed, non-animated dots */}
-      {dots.map((dot, i) => (
-        <div
-          key={`dot-${i}`}
-          style={{
-            position: "absolute",
-            width: "14px",
-            height: "14px",
-            borderRadius: "50%",
-            background: "#e0672c",
-            boxShadow: "0 0 0 5px rgba(224, 103, 44, 0.15)",
-            top: dot.top,
-            left: dot.left,
-            transform: "translate(-50%, -50%)",
-          }}
-        />
-      ))}
     </section>
   );
 }
+
+export default Farm;

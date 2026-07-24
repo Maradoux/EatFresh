@@ -5,10 +5,9 @@ export const typographyStyles = {
   displayHero: {
     fontFamily: "var(--font-display)",
     fontSize: "var(--text-5xl)",
-    fontWeight: "var(--weight-semibold)",
+    fontWeight: "var(--weight-light)",
     lineHeight: "var(--leading-tight)",
     letterSpacing: "var(--tracking-tight)",
-    color: "var(--color-peach)",
   },
   displayLg: {
     fontFamily: "var(--font-display)",
@@ -16,7 +15,6 @@ export const typographyStyles = {
     fontWeight: "var(--weight-semibold)",
     lineHeight: "var(--leading-tight)",
     letterSpacing: "var(--tracking-tight)",
-    color: "var(--color-peach)",
   },
   displayMd: {
     fontFamily: "var(--font-display)",
@@ -447,16 +445,14 @@ export function Hero({
           style={{
             ...typographyStyles.displayHero,
             fontSize:
-              window.innerWidth < 768 ? "3rem" : "clamp(4rem, 7vw, 6rem)",
+              window.innerWidth < 768 ? "2.1rem" : "clamp(4rem, 7vw, 6rem)",
             lineHeight: 1,
             marginBottom: "1.5rem",
-            maxWidth: window.innerWidth < 768 ? "95%" : "900px",
+            maxWidth: window.innerWidth < 768 ? "85%" : "900px",
           }}
         >
-          <span style={{ color: "#a62d0e" }}>Eat </span>
-
-          <span style={{ color: "#f6caa6" }}>
-            {headline.replace(/^Eat /, "")}
+          <span>
+            {headline}
           </span>
         </h1>
 
@@ -465,14 +461,14 @@ export function Hero({
             display: window.innerWidth < 768 ? "flex" : "none",
             flexDirection: "column",
             alignItems: "center",
-            marginTop: "1rem",
+            marginTop: "0.7rem",
             gap: "1rem",
           }}
         >
           <p
             style={{
               color: "#f0e0d0",
-              fontSize: "0.7rem",
+              fontSize: "0.9rem",
               maxWidth: "320px",
               lineHeight: 1.6,
             }}

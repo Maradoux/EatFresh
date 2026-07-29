@@ -4,6 +4,7 @@ import { Footer } from './components/layout/Footer'
 import { Hero } from './components/layout/Hero'
 import Navbar from './components/layout/Navbar'
 import { Source } from './components/sections/Source'
+import { ScrollOverlay } from './components/layout/ScrollOverlay'
 import { Goal } from './components/sections/Goal'
 import { GoalPlannerSection } from './components/ui/ui'
 import { Ingredients } from './components/sections/Ingredients'
@@ -31,8 +32,7 @@ function App() {
     >
 
       <Navbar/>
-      <Hero/>
-      <Source/>
+      <ScrollOverlay base={<Hero />} overlay={<Source />} />
       {/* <GoalPlannerSection/> */}
       {/* <Goal/> */}
       <About/>

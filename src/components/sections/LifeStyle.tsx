@@ -73,7 +73,7 @@ export function LifeStyle() {
   const isSm = width >= 640;
   const isLg = width >= 1024;
 
-  const cardWidth = isLg ? "600px" : isSm ? "360px" : "85vw";
+  const cardWidth = isLg ? "700px" : isSm ? "4000px" : "85vw";
   const containerPadding = isSm ? "0 64px" : "0 16px";
 
   const [hoveredDot, setHoveredDot] = useState<number | null>(null);
@@ -130,6 +130,7 @@ export function LifeStyle() {
               justifyContent: "center",
               alignItems: "center",
               position: "relative",
+              maxWidth: "900x",
               height: "500px",
             } as CSSProperties
           }
@@ -155,13 +156,13 @@ export function LifeStyle() {
                   {
                     position: "absolute",
                     width: cardWidth,
-                    height: "350px",
+                    height: "330px",
                     zIndex: isCenter ? 20 : 10 - Math.abs(offset),
                     cursor: "grab",
                   } as CSSProperties
                 }
                 animate={{
-                  x: offset * (isLg ? 320 : isSm ? 380 : width * 0.9),
+                  x: offset * (isLg ? 400 : isSm ? 380 : width * 0.9),
                   scale: isCenter ? 1.05 : 0.85,
                   opacity: isCenter ? 1 : 0.45,
                 }}
@@ -178,9 +179,9 @@ export function LifeStyle() {
                       flexDirection: "column",
                       justifyContent: "space-between",
                       gap: "12px",
-                      border: "7px solid rgba(255, 255, 255, 0.22)",
-                      borderRadius: "16px",
-                      padding: "24px",
+                      border: "10px solid rgba(196, 145, 154, 0.22)",
+                      borderRadius: "20px",
+                      padding: "30px",
                       transition: "all 0.4s ease-in-out",
                       position: "relative",
                       overflow: "hidden",
@@ -220,7 +221,7 @@ export function LifeStyle() {
                   >
                     <h2
                       style={{
-                        fontSize: "1.7rem",
+                        fontSize: isSm ? "3rem" : "1.7rem",
                         color: "#fff",
                         marginBottom: "2px",
                       }}
@@ -243,6 +244,7 @@ export function LifeStyle() {
                         display: "flex",
                         alignItems: "center",
                         gap: "var(--space-3)",
+                        width: "150px",
                         padding: "6px 22px 6px 6px",
                         borderRadius: "50px",
                         background: "rgba(166,45,14,0.25)",

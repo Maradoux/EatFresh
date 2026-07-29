@@ -4,7 +4,7 @@ export const typographyStyles = {
   displayMd: {
     fontFamily: "var(--font-display)",
     fontSize: "var(--text-3xl)",
-    fontWeight: "var(--weight-semibold)",
+    fontWeight: "var(--weight-light)",
     lineHeight: "var(--leading-snug)",
     letterSpacing: "var(--tracking-tight)",
     color: "var(--color-peach)",
@@ -109,10 +109,10 @@ export function Source({
           style={{
             ...typographyStyles.displayMd,
             fontSize:
-              isMobile ? "3rem" : "clamp(2rem, 5vw, 4rem)",
+              isMobile ? "4.5rem" : "2rem",
             lineHeight: 1,
             marginBottom: "1.5rem",
-            maxWidth: isMobile ? "80%" : "900px",
+            maxWidth: isMobile ? "900px" : "70%",
           }}
         >
           <span style={{ color: "#ffffff" }}>{headline}</span>

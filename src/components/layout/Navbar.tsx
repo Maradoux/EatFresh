@@ -33,6 +33,8 @@ export const typographyStyles = {
   },
 } as const;
 
+const isMobile = window.innerWidth > 768;
+
 /* ── Animated hamburger / × button ── */
 function MenuButton({
   isOpen,
@@ -122,13 +124,12 @@ export function Navbar() {
           left: 0,
           right: 0,
           zIndex: 50,
-          display: "flex",
+          display: isMobile? "flex" : "block",
           alignItems: "center",
           justifyContent: "space-between",
-          padding: "1rem clamp(1rem, 4vw, 3rem)",
+          padding: isMobile ? "1rem clamp(1rem, 4vw, 3rem)"  : "1rem 2rem",
           background: scrolled ? "rgba(0, 0, 0, 0.2)" : "transparent",
           backdropFilter: scrolled ? "blur(16px)" : "none",
-
           transition: "all var(--duration-normal) var(--ease-standard)",
         }}
       >
@@ -219,33 +220,40 @@ export function Navbar() {
                 style={{
                   display: "flex",
                   alignItems: "center",
-                  justifyContent: "center",
-                  gap: "var(--space-4)",
-                  padding: "5px 10px",
+                  gap: "var(--space-3)",
+                  padding: "6px 22px 6px 6px",
                   borderRadius: "50px",
-                  backgroundColor: "#ffffff30",
+                  background: "rgba(166,45,14,0.25)",
+                  border: "1px solid rgba(166,45,14,0.15)",
                   backdropFilter: "blur(10px)",
+                  pointerEvents: "auto",
+                  cursor: "pointer",
                 }}
               >
-                <button
+                <span
                   style={{
                     display: "flex",
                     alignItems: "center",
-                    width: 30,
-                    height: 30,
+                    justifyContent: "center",
+                    width: 25,
+                    height: 25,
                     borderRadius: "50%",
                     backgroundColor: "var(--color-primary)",
-                    padding: "2px 2px",
-                    border: "none",
+                    flexShrink: 0,
                   }}
                 >
-                  <RiArrowRightLine
-                    style={{ color: "#ffffff" }}
-                    size={30}
-                    className="transition-transform duration-300 group-hover:-translate-x-1"
-                  />
-                </button>
-                <span style={{fontSize: "18px",}}>Order now </span>
+                  <RiArrowRightLine color="#ffffff" size={18} />
+                </span>
+                <span
+                  style={{
+                    fontSize: "0.9rem",
+                    color: "#ffffff",
+                    fontFamily: "var(--font-display)",
+                    fontWeight: "var(--weight-medium)",
+                  }}
+                >
+                  Order Now
+                </span>
               </div>
             </motion.div>
           )}

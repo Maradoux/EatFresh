@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
-import { Text, Tag } from "../ui/ui";
+import { Text } from "../ui/ui";
+import { RiArrowRightLine } from "react-icons/ri";
 
 export const typographyStyles = {
   displayHero: {
@@ -38,11 +39,24 @@ export const typographyStyles = {
   },
   bodySm: {
     fontFamily: "var(--font-body)",
-    fontSize: "var(--text-sm)",
+    fontSize: "var(--text-base)",
     lineHeight: "var(--leading-normal)",
     color: "var(--color-text-secondary)",
   },
 } as const;
+
+const divTag = {
+  border: "0.1px solid rgba(255,255,255,0.18)",
+  padding: "0.4rem 0.8rem",
+  borderRadius: "20px",
+};
+
+const divMobileTag = {
+  border: "0.1px solid rgba(255,255,255,0.18)",
+  padding: "0.3rem 0.5rem",
+  borderRadius: "20px",
+  fontSize: "0.8rem",
+};
 
 interface HeroProps {
   headline?: string;
@@ -54,18 +68,18 @@ interface HeroProps {
 
 const glassCardStyle = {
   position: "absolute" as const,
-  background: "rgba(15, 15, 15, 0.55)",
+  background: "rgba(255, 255, 255, 0.05)",
   backdropFilter: "blur(20px)",
   WebkitBackdropFilter: "blur(20px)",
   border: "1px solid rgba(255,255,255,0.08)",
-  borderRadius: "24px",
+  borderRadius: "20px",
   padding: "0.3rem 0.5rem",
   boxShadow: "0 20px 60px rgba(0,0,0,.35)",
   zIndex: 3,
 };
 
 const fruitGlassCardStyle = {
-  background: "rgba(40, 40, 40, 0.55)",
+  background: "rgba(255, 255, 255, 0.10)",
   backdropFilter: "blur(25px)",
   WebkitBackdropFilter: "blur(25px)",
   border: "1px solid rgba(255,255,255,0.07)",
@@ -73,15 +87,17 @@ const fruitGlassCardStyle = {
   zIndex: 3,
 };
 
+const isMobile = window.innerWidth > 768;
+
 export function Hero({
-  headline = "Eat Local, Eat Healthy. Feel Fresh.",
+  headline = "EAT Local, EAT Healthy, EATFresh.",
 }: HeroProps) {
   return (
     <section
       id="hero"
       style={{
-        position: "relative",
-        minHeight: "100vh",
+        position: "absolute",
+        inset: 0,
         overflow: "hidden",
         display: "flex",
         alignItems: "center",
@@ -115,13 +131,6 @@ export function Hero({
           position: "absolute",
           inset: 0,
           zIndex: 1,
-          background: `
-            linear-gradient(
-              to bottom,
-              rgba(0,0,0,.15),
-              rgba(0,0,0,.1)
-            )
-          `,
         }}
       />
 
@@ -142,19 +151,7 @@ export function Hero({
         }}
       />
 
-      {/* GRID OVERLAY */}
-      <div
-        style={{
-          position: "absolute",
-          inset: 0,
-          zIndex: 2,
-          pointerEvents: "none",
-          backgroundSize: "120px 120px",
-          opacity: 0.4,
-        }}
-      />
-
-        {/* FRUIT OVERLAY */}
+      {/* FRUIT OVERLAY */}
       <div
         className="hero-objects"
         style={{
@@ -175,7 +172,7 @@ export function Hero({
           transition={{ delay: 0.3 }}
           style={{
             ...glassCardStyle,
-            top: "130px",
+            top: "160px",
             left: "80px",
             display: "flex",
             alignItems: "center",
@@ -185,8 +182,8 @@ export function Hero({
           <div
             style={{
               ...fruitGlassCardStyle,
-              width: "50px",
-              height: "50px",
+              width: "40px",
+              height: "40px",
               borderRadius: "50%",
               display: "flex",
               alignItems: "center",
@@ -197,7 +194,7 @@ export function Hero({
             <img
               src="./src/assets/images/vegetables.png"
               alt="Vegetables"
-              style={{ height: 70, width: 70, objectFit: "contain" }}
+              style={{ height: 40, width: 40, objectFit: "contain" }}
             />
           </div>
 
@@ -222,7 +219,7 @@ export function Hero({
           style={{
             ...glassCardStyle,
             top: "180px",
-            right: "80px",
+            right: "120px",
             maxWidth: "280px",
             display: "flex",
             alignItems: "center",
@@ -232,8 +229,8 @@ export function Hero({
           <div
             style={{
               ...fruitGlassCardStyle,
-              width: "50px",
-              height: "50px",
+              width: "40px",
+              height: "40px",
               borderRadius: "50%",
               display: "flex",
               alignItems: "center",
@@ -244,7 +241,7 @@ export function Hero({
             <img
               src="./src/assets/images/seeds.png"
               alt="Seeds"
-              style={{ height: 70, width: 70, objectFit: "contain" }}
+              style={{ height: 40, width: 40, objectFit: "contain" }}
             />
           </div>
 
@@ -278,8 +275,8 @@ export function Hero({
           <div
             style={{
               ...fruitGlassCardStyle,
-              width: "50px",
-              height: "50px",
+              width: "40px",
+              height: "40px",
               borderRadius: "50%",
               display: "flex",
               alignItems: "center",
@@ -290,7 +287,7 @@ export function Hero({
             <img
               src="./src/assets/images/proteins.png"
               alt="Proteins"
-              style={{ height: 70, width: 70, objectFit: "contain" }}
+              style={{ height: 40, width: 40, objectFit: "contain" }}
             />
           </div>
 
@@ -324,8 +321,8 @@ export function Hero({
           <div
             style={{
               ...fruitGlassCardStyle,
-              width: "50px",
-              height: "50px",
+              width: "40px",
+              height: "40px",
               borderRadius: "50%",
               display: "flex",
               alignItems: "center",
@@ -336,7 +333,7 @@ export function Hero({
             <img
               src="./src/assets/images/herbs.png"
               alt="Herbs"
-              style={{ height: 70, width: 70, objectFit: "contain" }}
+              style={{ height: 40, width: 40, objectFit: "contain" }}
             />
           </div>
 
@@ -370,8 +367,8 @@ export function Hero({
           <div
             style={{
               ...fruitGlassCardStyle,
-              width: "50px",
-              height: "50px",
+              width: "40px",
+              height: "40px",
               borderRadius: "50%",
               display: "flex",
               alignItems: "center",
@@ -382,7 +379,7 @@ export function Hero({
             <img
               src="./src/assets/images/fruits.png"
               alt="Fruits"
-              style={{ height: 70, width: 70, objectFit: "contain" }}
+              style={{ height: 40, width: 70, objectFit: "contain" }}
             />
           </div>
 
@@ -445,15 +442,13 @@ export function Hero({
           style={{
             ...typographyStyles.displayHero,
             fontSize:
-              window.innerWidth < 768 ? "2.1rem" : "clamp(4rem, 7vw, 6rem)",
+              window.innerWidth < 768 ? "2.1rem" : "clamp(4rem, 7vw, 5rem)",
             lineHeight: 1,
             marginBottom: "1.5rem",
             maxWidth: window.innerWidth < 768 ? "85%" : "900px",
           }}
         >
-          <span>
-            {headline}
-          </span>
+          <span>{headline}</span>
         </h1>
 
         <div
@@ -477,19 +472,45 @@ export function Hero({
             delivered to your door.
           </p>
 
-          <button
+          <div
             style={{
-              background: "#fbb03b",
-              color: "#111",
-              border: "none",
-              borderRadius: "999px",
-              padding: "14px 24px",
-              fontWeight: 600,
+              display: "flex",
+              alignItems: "center",
+              gap: "var(--space-3)",
+              padding: "6px 22px 6px 6px",
+              borderRadius: "50px",
+              background: "rgba(166,45,14,0.25)",
+              border: "1px solid rgba(166,45,14,0.15)",
+              backdropFilter: "blur(10px)",
+              pointerEvents: "auto",
               cursor: "pointer",
             }}
           >
-            Get Started
-          </button>
+            <span
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                width: 25,
+                height: 25,
+                borderRadius: "50%",
+                backgroundColor: "var(--color-primary)",
+                flexShrink: 0,
+              }}
+            >
+              <RiArrowRightLine color="#ffffff" size={18} />
+            </span>
+            <span
+              style={{
+                fontSize: "0.9rem",
+                color: "#ffffff",
+                fontFamily: "var(--font-display)",
+                fontWeight: "var(--weight-medium)",
+              }}
+            >
+              Get Started
+            </span>
+          </div>
         </div>
       </motion.div>
 
@@ -508,21 +529,41 @@ export function Hero({
           marginTop: 10,
           marginLeft: 10,
           display: "flex",
+          gap: "5px",
           flexDirection: "column",
           alignItems: "start",
-          maxWidth: "400px",
+          maxWidth: isMobile ? "300px" : 0,
         }}
       >
         <div
           style={{
-            display: "flex",
+            display: isMobile ? "flex" : "none",
             flexWrap: "wrap",
+            maxWidth: "200px",
+            gap: "10px",
           }}
         >
-          <Tag label="Bold" color="neutral" size="sm"></Tag>
-          <Tag label="Fresh" color="neutral" size="sm"></Tag>
-          <Tag label="Natural" color="neutral" size="sm"></Tag>
-          <Tag label="Healthy" color="neutral" size="sm"></Tag>
+          <div
+            style={{
+              ...divTag,
+            }}
+          >
+            Fresh
+          </div>
+          <div
+            style={{
+              ...divTag,
+            }}
+          >
+            Natural
+          </div>
+          <div
+            style={{
+              ...divTag,
+            }}
+          >
+            Healthy
+          </div>
         </div>
 
         <h4
@@ -530,10 +571,10 @@ export function Hero({
             display: window.innerWidth > 1024 ? "flex" : "none",
             color: "#f0e0d0",
             marginTop: 10,
-            marginLeft: 10,
-            fontSize: "2rem",
+            fontSize: "1.8rem",
+            fontWeight: "var(--weight-light)",
             lineHeight: 1,
-            letterSpacing: "1px",
+            letterSpacing: "0.7px",
           }}
         >
           Fresh ingredients and incredible taste.
@@ -542,13 +583,63 @@ export function Hero({
         <p
           style={{
             display: window.innerWidth > 1024 ? "flex" : "none",
-            color: "#f0e0d0",
+            color: "rgba(255,255,255,0.38)",
             marginTop: 10,
-            lineHeight: 1.6,
+            lineHeight: 1,
+            maxWidth: "250px",
           }}
         >
           Healthy eating made effortless. Fuel your body and free your time.
         </p>
+      </motion.div>
+
+      <motion.div
+        initial={{ opacity: 0, y: 32 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{
+          duration: 0.8,
+          ease: [0, 0, 0.2, 1],
+        }}
+        style={{
+          position: "absolute",
+          bottom: window.innerWidth > 1024 ? 50 : 20,
+          zIndex: 3,
+          marginTop: 10,
+          marginLeft: 10,
+          display: isMobile ? "none" : "flex",
+        }}
+      >
+        <div
+          style={{
+            display: isMobile ? "none" : "flex",
+            alignItems: "center",
+            margin: "auto",
+            justifyContent: "center",
+            gap: "30px",
+          }}
+        >
+          <div
+            style={{
+              ...divMobileTag,
+            }}
+          >
+            Fresh
+          </div>
+          <div
+            style={{
+              ...divMobileTag,
+            }}
+          >
+            Natural
+          </div>
+          <div
+            style={{
+              ...divMobileTag,
+            }}
+          >
+            Healthy
+          </div>
+        </div>
       </motion.div>
     </section>
   );

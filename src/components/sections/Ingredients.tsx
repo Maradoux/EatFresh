@@ -42,7 +42,7 @@ const dishes: Dish[] = [
   },
 ];
 
-const STAGE_H = 740;
+const STAGE_H = 640;
 
 // ─── Pure Math Arc Position Generator (Desktop) ─────────────────────────────
 function getDesktopArcPoint(
@@ -402,9 +402,9 @@ export function Ingredients() {
       style={{
         position: "relative",
         // padding: isMobile ? "var(--space-4) 0.5rem" : "var(--space-16)",
-        height: isMobile ? "120vh" : "180vh",
+        height: isMobile ? "80vh" : "auto",
         maxHeight: isMobile ? "none" : "1100px",
-        marginBottom: "20px",
+        marginTop: "80px",
         overflow: "hidden",
         display: "flex",
         flexDirection: "column",

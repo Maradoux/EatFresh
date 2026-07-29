@@ -131,6 +131,29 @@ export function Farm() {
           justifyContent: "center",
         }}
       >
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+          }}
+        >
+          <Text
+            variant="bodySm"
+            style={{
+              color: "#f0e0d0",
+              border: "1px solid rgba(255,255,255,0.22)",
+              padding: "0.55rem 1.3rem",
+              marginBottom: "5rem",
+              borderRadius: "24px",
+              fontSize: "0.95rem",
+              fontWeight: 500,
+            }}
+          >
+            Where The Magic Begins
+          </Text>
+        </div>
+
         <RingsBackground />
 
         <motion.div
@@ -141,22 +164,6 @@ export function Farm() {
             opacity: textOpacity,
           }}
         >
-          <div style={{ display: "flex", justifyContent: "center", marginBottom: "1.5rem" }}>
-            <Text
-              variant="bodySm"  
-              style={{
-                color: "#f0e0d0",
-                border: "1px solid rgba(255,255,255,0.22)",
-                padding: "0.55rem 1.3rem",
-                borderRadius: "24px",
-                fontSize: "0.95rem",
-                fontWeight: 500,
-              }}
-            >
-              Where The Magic Begins
-            </Text>
-          </div>
-
           <h2
             style={{
               display: "flex",
@@ -173,8 +180,10 @@ export function Farm() {
               lineHeight: 1.05,
             }}
           >
-            <span>Our Kitchen</span> <br></br>
-            <span style={{ display: "flex", alignItems: "center", gap: "0.6rem" }}>
+            <span>Our Farm</span> <br></br>
+            <span
+              style={{ display: "flex", alignItems: "center", gap: "0.6rem" }}
+            >
               In
               <motion.div
                 style={{
